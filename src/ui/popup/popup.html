@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nipun</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <div class="logo-wrap">
+              <img src="./icon.png" alt="Nipun Logo" class="logo" />
+            </div>
+            <div class="brand-text">
+              <div class="brand-title-row">
+                <h1 id="header-title">Nipun</h1>
+                <span class="ai-pill">
+                  <span class="status-dot"></span>
+                  Gemini
+                </span>
+              </div>
+              <p class="subtitle">AI Writing &amp; Code Review Assistant</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button
+              id="clear-chat-btn"
+              class="icon-btn"
+              type="button"
+              title="Clear conversation"
+              aria-label="Clear conversation"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M8 6V4h8v2" />
+                <path d="M19 6l-1 14H6L5 6" />
+              </svg>
+            </button>
+            <button
+              id="theme-toggle"
+              class="icon-btn"
+              type="button"
+              title="Toggle theme"
+              aria-label="Toggle theme"
+            >
+              <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="tab-btn active" data-mode="writer" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Writer</span>
+          </button>
+          <button class="tab-btn" data-mode="reviewer" role="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="18" r="3" />
+              <circle cx="6" cy="6" r="3" />
+              <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+              <line x1="6" y1="9" x2="6" y2="21" />
+            </svg>
+            <span>MR Review</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Writer Mode -->
+      <div id="mode-writer" class="mode-panel active">
+        <main id="chat-messages">
+          <div class="welcome-card">
+            <div class="welcome-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+              </svg>
+            </div>
+            <h2>Polish any text instantly</h2>
+            <p>
+              Paste drafts, PR descriptions, or emails below to make them clear and professional.
+            </p>
+            <span class="tip-chip">Tip: Right-click selected text on any page → Improve with AI</span>
+          </div>
+        </main>
+        <footer>
+          <div class="input-shell">
+            <textarea
+              id="user-input"
+              placeholder="Paste your text to rewrite or polish..."
+              rows="1"
+            ></textarea>
+            <button id="send-btn" aria-label="Send" title="Send (Enter)">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for new line</div>
+        </footer>
+      </div>
+
+      <!-- Reviewer Mode -->
+      <div id="mode-reviewer" class="mode-panel">
+        <main id="review-output">
+          <div class="review-placeholder">
+            <div class="placeholder-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+                <path d="m8 11 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Instant PR Code Review</h3>
+            <p>
+              Paste a GitHub PR URL below and click Review — no copy-pasting code needed.
+            </p>
+          </div>
+        </main>
+
+        <footer>
+          <div class="input-shell reviewer-input">
+            <input
+              id="pr-url-input"
+              type="url"
+              placeholder="https://github.com/org/repo/pull/123"
+            />
+            <button id="review-btn" aria-label="Review PR" title="Run PR Review">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <script src="api.js"></script>
+    <script src="ui-helpers.js"></script>
+    <script src="github-api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

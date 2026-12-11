@@ -1,0 +1,455 @@
+/* Nipun - GitHub PR Review Styles */
+
+#ai-review-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#ai-review-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.36);
+}
+
+#ai-review-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#ai-review-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Side Panel Drawer */
+#ai-review-panel {
+  --nipun-bg: #f8fafc;
+  --nipun-surface: #ffffff;
+  --nipun-muted: #f1f5f9;
+  --nipun-text: #0f172a;
+  --nipun-text-sec: #334155;
+  --nipun-text-dim: #64748b;
+  --nipun-border: #e2e8f0;
+  --nipun-primary: #4f46e5;
+  --nipun-code-bg: #f1f5f9;
+
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 480px;
+  max-width: 95vw;
+  height: 100vh;
+  background: var(--nipun-bg);
+  color: var(--nipun-text);
+  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.16);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-left: 1px solid var(--nipun-border);
+}
+
+html[data-color-mode="dark"] #ai-review-panel {
+  --nipun-bg: #0b1120;
+  --nipun-surface: #111827;
+  --nipun-muted: #1e293b;
+  --nipun-text: #f1f5f9;
+  --nipun-text-sec: #cbd5e1;
+  --nipun-text-dim: #94a3b8;
+  --nipun-border: #1e293b;
+  --nipun-primary: #6366f1;
+  --nipun-code-bg: #1e293b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-color-mode="auto"] #ai-review-panel {
+    --nipun-bg: #0b1120;
+    --nipun-surface: #111827;
+    --nipun-muted: #1e293b;
+    --nipun-text: #f1f5f9;
+    --nipun-text-sec: #cbd5e1;
+    --nipun-text-dim: #94a3b8;
+    --nipun-border: #1e293b;
+    --nipun-primary: #6366f1;
+    --nipun-code-bg: #1e293b;
+  }
+}
+
+#ai-review-panel.open {
+  right: 0;
+}
+
+#ai-review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  background: var(--nipun-surface);
+  border-bottom: 1px solid var(--nipun-border);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--nipun-text);
+  flex-shrink: 0;
+  position: relative;
+}
+
+#ai-review-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+}
+
+.ai-review-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-review-header-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.12);
+  color: var(--nipun-primary);
+}
+
+#ai-review-close {
+  background: var(--nipun-muted);
+  border: 1px solid var(--nipun-border);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--nipun-text-dim);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+#ai-review-close:hover {
+  color: var(--nipun-text);
+  background: var(--nipun-surface);
+}
+
+#ai-review-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+
+#ai-review-content {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--nipun-text-sec);
+}
+
+#ai-review-content h2.nipun-md-h2,
+#ai-review-content h3.nipun-md-h3,
+#ai-review-content h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--nipun-border);
+  color: var(--nipun-text);
+}
+
+#ai-review-content h4.nipun-md-h4,
+#ai-review-content h4 {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 12px 0 5px;
+  color: var(--nipun-text);
+}
+
+#ai-review-content ul {
+  padding-left: 18px;
+  margin: 6px 0;
+}
+
+#ai-review-content li {
+  margin-bottom: 6px;
+}
+
+#ai-review-content code {
+  background: var(--nipun-code-bg);
+  color: var(--nipun-text);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+#ai-review-content strong {
+  font-weight: 600;
+  color: var(--nipun-text);
+}
+
+#ai-review-content .nipun-code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 9px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  overflow-x: auto;
+  font-size: 12px;
+  line-height: 1.5;
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+#ai-review-content .nipun-code-block code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+#ai-review-content .nipun-code-lang {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+#ai-review-content .nipun-finding-header {
+  display: flex;
+  align-items: center;
+  background: var(--nipun-surface);
+  border: 1px solid var(--nipun-border);
+  border-left: 4px solid var(--nipun-primary);
+  padding: 9px 12px;
+  border-radius: 9px;
+  margin: 14px 0 6px;
+}
+
+#ai-review-content .nipun-finding-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+#ai-review-content .nipun-finding-header h4 {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+#ai-review-content .nipun-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+#ai-review-content .severity-critical { background: #fee2e2; color: #b91c1c; }
+#ai-review-content .severity-major { background: #ffedd5; color: #c2410c; }
+#ai-review-content .severity-medium { background: #fef3c7; color: #b45309; }
+#ai-review-content .severity-minor { background: #dbeafe; color: #1d4ed8; }
+#ai-review-content .severity-suggestion { background: #ede9fe; color: #6d28d9; }
+
+#ai-review-content .nipun-verdict {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+#ai-review-content .verdict-approved { background: #dcfce7; color: #15803d; }
+#ai-review-content .verdict-comments { background: #dbeafe; color: #1d4ed8; }
+#ai-review-content .verdict-changes { background: #fef3c7; color: #b45309; }
+#ai-review-content .verdict-blocked { background: #fee2e2; color: #b91c1c; }
+
+#ai-review-content .nipun-hr {
+  border: none;
+  border-top: 1px solid var(--nipun-border);
+  margin: 14px 0;
+}
+
+#ai-review-content .nipun-spacer {
+  height: 6px;
+}
+
+.ai-review-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--nipun-text-dim);
+  padding: 32px 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.ai-review-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--nipun-border);
+  border-top-color: var(--nipun-primary);
+  border-radius: 50%;
+  animation: nipunSpin 0.75s linear infinite;
+}
+
+@keyframes nipunSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-review-error {
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  margin-top: 12px;
+}
+
+.ai-review-success {
+  color: #059669;
+  background: #ecfdf5;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #a7f3d0;
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.ai-review-status {
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+  margin-top: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* PR Comment Draft Card */
+.ai-comment-draft-card {
+  background: var(--nipun-surface);
+  border: 1px solid var(--nipun-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ai-comment-draft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-comment-draft-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-comment-draft-title strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nipun-text);
+}
+
+.ai-comment-draft-title span {
+  font-size: 11px;
+  color: var(--nipun-text-dim);
+}
+
+.ai-comment-draft-toggle {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--nipun-border);
+  background: var(--nipun-muted);
+  color: var(--nipun-text-dim);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ai-comment-draft-textarea {
+  width: 100%;
+  min-height: 110px;
+  max-height: 240px;
+  resize: vertical;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--nipun-border);
+  background: var(--nipun-muted);
+  color: var(--nipun-text);
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ai-comment-draft-textarea.hidden {
+  display: none;
+}
+
+.ai-comment-draft-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ai-send-comment-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+}
+
+.ai-send-comment-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ai-comment-draft-status .ai-review-success,
+.ai-comment-draft-status .ai-review-error,
+.ai-comment-draft-status .ai-review-status {
+  margin-top: 4px;
+}
+
+/* Scrollbar */
+#ai-review-body::-webkit-scrollbar {
+  width: 6px;
+}
+#ai-review-body::-webkit-scrollbar-thumb {
+  background: var(--nipun-border);
+  border-radius: 10px;
+}
